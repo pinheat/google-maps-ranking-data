@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: CC0-1.0
+"""Recompute the numbers in README.md from the two CSV files, and stop if one differs.
+
+    python3 verify.py
+
+Python 3 standard library. Nothing is downloaded.
+"""
+import csv
+import re
+from pathlib import Path
+from statistics import median_low
+
+HERE = Path(__file__).parent
+README = " ".join((HERE / "README.md").read_text(encoding="utf-8").split())
+
+
+def load(name):
+    with open(HERE / "data" / name, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def check(text):
+    """The sentence, with the number just computed in it, must be in the README."""
+    assert text in README, f"not in README: {text}"
+    print("ok ", text)
+
+
+def pct(x):
+    return int(x + 0.5)  # half goes up
+
+
+def near(rows, column):
+    """Radius file: % over all searches at one distance. Every share stands for 8 searches."""
+    return 100 * sum(float(r[column]) for r in rows) / len(rows)
+
+
+def moved(rows, what, d):
+    """Changes file: % over all comparisons at one distance, each row weighted by its number of comparisons."""
+    used = [(int(r[f"compared_{d}mi"]), r[f"{what}_{d}mi"]) for r in rows if r[f"{what}_{d}mi"]]
+    return 100 * sum(n * float(v) for n, v in used) / sum(n for n, _ in used)
+
+
+radius = load("google-maps-ranking-radius-study.csv")
+changes = load("google-maps-ranking-changes-by-location.csv")
+main = [r for r in radius if r["in_main_analysis"] == "true"]
+
+# The files themselves.
+assert len(radius) == 500 and len(main) == len(changes) == 464
+for key in ("category", "city", "miles_from_downtown"):
+    assert [r[key] for r in main] == [r[key] for r in changes], "rows of the two files do not line up"
+for column in [*radius[0], *changes[0]]:
+    name = "`" + re.sub(r"_[\d.]+mi$", "_{d}mi", column) + "`"
+    assert name in README, f"column not described: {name}"
+
+# How far a top-3 ranking reaches.
+held = [float(r["top3_radius_mi"]) for r in main if r["top3_radius_mi"]]
+check(f"keeps that place for {median_low(held)} miles")
+check(f"in the top 3 in {pct(near(main, 'top3_share_1mi'))}% of searches. Two miles away it was {near(main, 'top3_share_2mi'):.1f}%")
+assert near(main, "top3_share_4mi") == near(main, "top3_share_8mi") == 0
+check(f"{pct(100 * (1 - len(held) / len(main)))}% of businesses were not in the top 3 even")
+many = [r for r in main if int(r["google_reviews"]) >= 280]
+few = [r for r in main if int(r["google_reviews"]) <= 8]
+assert len(many) == len(few) == 116  # a quarter of the 464 each
+check(f"one mile away in {pct(near(many, 'top3_share_1mi'))}% of searches, those with 8 or fewer in {pct(near(few, 'top3_share_1mi'))}%")
+
+# How much the top 3 changes.
+check(f"different top 3 in {pct(100 - moved(changes, 'same_top3_share', '0.1'))}% of searches")
+again = [r["repeat_shared_of_3"] for r in changes if r["repeat_shared_of_3"]]
+check(f"different top 3 in {pct(100 - 100 * again.count('3') / len(again))}%.")
+check(f"different in {pct(100 - moved(changes, 'same_top3_share', '0.5'))}% of searches. One mile away it was "
+      f"{100 - moved(changes, 'same_top3_share', '1'):.1f}%, and in {pct(moved(changes, 'no_business_shared', '1'))}% not one")
+first = [c for m, c in zip(main, changes) if m["rank_at_own_pin"] == "1"]
+check(f"still #1 in {pct(moved(first, 'same_first_share', '0.1'))}% of searches a tenth of a mile away, "
+      f"and in {pct(moved(first, 'same_first_share', '0.5'))}% half a mile away")
+check(f"this file gives {pct(moved(first, 'same_first_share', '1'))}%")
+
+# 95% range of the 65%: redraw the 100 trade and city groups 2,000 times (the study's own generator and seed).
+groups = {}
+for r in changes:
+    n = int(r["compared_0.1mi"])
+    g = groups.setdefault((r["category"], r["city"]), [0, 0])
+    g[0] += n
+    g[1] += n - round(n * float(r["same_top3_share_0.1mi"] or 0))
+groups, seed, draws = list(groups.values()), 7, []
+for _ in range(2000):
+    n = hits = 0
+    for _ in groups:
+        seed = seed * 48271 % 2147483647
+        g = groups[int(seed / 2147483647 * len(groups))]
+        n, hits = n + g[0], hits + g[1]
+    draws.append(100 * hits / n)
+draws.sort()
+check(f"95% range of {pct(draws[50])}% to {pct(draws[1949])}%")
+
+# The table by trade: its first three number columns.
+for trade in sorted({r["category"] for r in main}):
+    rows = [r for r in main if r["category"] == trade]
+    same = moved([r for r in changes if r["category"] == trade], "same_top3_share", "0.1")
+    check(f"| {trade.capitalize()} | {len(rows)} | {pct(near(rows, 'top3_share_1mi'))}% | {pct(same)}% |")
+
+check(f"{pct(100 * sum(r['has_website'] == 'false' for r in radius) / len(radius))}% of them have no website")
+print("\nAll numbers above match README.md.")

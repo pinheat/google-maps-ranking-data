@@ -1,0 +1,164 @@
+# Google Maps ranking data: 500 US businesses, December 2026
+
+How far a top-3 Google Maps ranking reaches, and how much the results change when the searcher moves. Measured by
+[PinHeat](https://pinheat.com) with 28,500 Google Maps searches around 500 businesses in 10 trades and 10 US cities,
+and 1,856 repeat searches. Two CSV files, free to use under CC BY 4.0.
+
+## What the data shows
+
+**A top-3 ranking reaches about a quarter of a mile** ([study](https://pinheat.com/google-maps-ranking-radius-study))
+
+- The median business that is in the Google Maps top 3 at its own address keeps that place for 0.25 miles (400 m).
+- One mile away, a business was in the top 3 in 11% of searches. Two miles away it was 0.5%, and at four and eight miles 0%.
+- 34% of businesses were not in the top 3 even when the search came from their own address.
+- Businesses with 280 or more Google reviews were in the top 3 one mile away in 21% of searches, those with 8 or fewer in 4%.
+
+**A two-minute walk changes the top 3** ([study](https://pinheat.com/google-maps-ranking-changes-by-location))
+
+- A tenth of a mile (160 m) from an address, Google Maps showed a different top 3 in 65% of searches.
+- The same search repeated on the same spot within a minute showed a different top 3 in 14%.
+- Half a mile away the top 3 was different in 94% of searches. One mile away it was 98.5%, and in 60% not one business was the same.
+- Businesses that were #1 at their own address were still #1 in 68% of searches a tenth of a mile away, and in 13% half a mile away.
+
+**The top 3 has more reviews, but #1 usually doesn't have the most** ([study](https://pinheat.com/how-many-google-reviews))
+
+- Across 26,690 searches, the median business at #1 to #3 had 113 Google reviews. At #4 to #10 it had 62.
+- In 18% of searches, #1 had the most reviews of the top 10.
+- 20% of the top-3 places went to businesses with fewer than 20 reviews.
+
+**About 1 in 6 businesses on Google Maps has no website** ([study](https://pinheat.com/businesses-without-websites))
+
+- Of the first 20 results for each trade and city, 331 of 1,947 listings (17%) had no website.
+- It was 44% of auto repair shops and 1% of personal injury law firms.
+
+These are patterns in one month of data, not proof of cause.
+
+### By trade
+
+| Trade | Businesses | In the top 3 one mile away | Same top 3 after 0.1 mile | Median reviews, #1 to #3 | Median reviews, #4 to #10 | No website |
+| --- | --- | --- | --- | --- | --- | --- |
+| Roofer | 41 | 23% | 57% | 34 | 15 | 25% |
+| Veterinarian | 47 | 22% | 54% | 286 | 117 | 10% |
+| Plumber | 29 | 13% | 51% | 60 | 19 | 24% |
+| Auto repair | 48 | 11% | 47% | 121 | 67 | 44% |
+| Dentist | 50 | 11% | 32% | 334 | 182 | 13% |
+| Personal injury lawyer | 50 | 10% | 26% | 143 | 88 | 1% |
+| Gym | 50 | 10% | 51% | 147 | 78 | 10% |
+| Hair salon | 50 | 6% | 20% | 116 | 80 | 20% |
+| Coffee shop | 50 | 3% | 12% | 209 | 222 | 14% |
+| Real estate agent | 49 | 3% | 13% | 30 | 20 | 10% |
+
+The first three number columns come from the CSV files. The last three need the raw searches (see
+[What the files can't show](#what-the-files-cant-show)).
+
+## Files
+
+| File | Rows | What it holds |
+| --- | --- | --- |
+| [data/google-maps-ranking-radius-study.csv](data/google-maps-ranking-radius-study.csv) | 500 | One row per business: profile facts, rank at its own address, how far its top 3 and top 10 reach |
+| [data/google-maps-ranking-changes-by-location.csv](data/google-maps-ranking-changes-by-location.csv) | 464 | One row per address: how much of the top 3 is the same at 0.1 to 2 miles, and on a repeat |
+| [verify.py](verify.py) | | Recomputes the numbers above from the two files and compares them with this page |
+| [CITATION.cff](CITATION.cff) | | How to cite the data |
+
+The CSV files are the same as on pinheat.com
+([radius](https://pinheat.com/research/google-maps-ranking-radius-study.csv),
+[changes](https://pinheat.com/research/google-maps-ranking-changes-by-location.csv)). Check the numbers yourself, with
+Python 3 and nothing to install:
+
+```sh
+python3 verify.py
+```
+
+## Columns
+
+`{d}` is the distance from the business in miles. An empty cell means "none" or "not measured", as described.
+
+### google-maps-ranking-radius-study.csv
+
+| Column | Meaning |
+| --- | --- |
+| `category` | The trade, and the exact words searched, such as `dentist` |
+| `city` | The city whose downtown search the business was drawn from |
+| `miles_from_downtown` | Distance from the downtown search point to the business's pin on Google Maps |
+| `in_main_analysis` | `true` for the 464 businesses pinned within 3 miles of downtown. The 36 others, mostly plumbers and roofers who travel to their customers, are pinned farther out and left out of the findings |
+| `google_reviews` | Number of Google reviews. 0 = none |
+| `rating` | Google star rating, 1 to 5. Empty = no reviews |
+| `photos` | Number of photos on the Google listing. Empty = not reported |
+| `claimed` | `true` when the owner has claimed the listing |
+| `has_website` | `true` when the listing links to a website |
+| `rank_at_own_pin` | Rank for a search from the business's own pin, ads left out, or `not in top 100` |
+| `top3_radius_mi` | The farthest ring where the business is in the top 3 in at least half of the eight directions, with every ring before it passing too. 0 = in the top 3 at its pin, but not at 0.1 miles. Empty = not in the top 3 at its pin |
+| `top10_radius_mi` | The same for the top 10 |
+| `farthest_top3_mi` | The farthest ring with the business in the top 3 in at least one direction. 0 = at its pin and nowhere else. Empty = nowhere |
+| `top3_share_{d}mi` | Share of the eight searches at that distance with the business in the top 3, 0 to 1. `{d}` = 0.1, 0.25, 0.5, 1, 2, 4, 8 |
+| `top10_share_{d}mi` | The same for the top 10 |
+
+### google-maps-ranking-changes-by-location.csv
+
+| Column | Meaning |
+| --- | --- |
+| `category`, `city`, `miles_from_downtown` | As above. Row n is the nth row of the other file with `in_main_analysis` = `true` |
+| `repeat_shared_of_3` | Two searches from the address within a minute: how many of the top 3 businesses are in both, 0 to 3. Empty = one search returned fewer than three businesses |
+| `repeat_same_first` | The same two searches: `true` when #1 was the same business |
+| `compared_{d}mi` | Number of comparisons at that distance, up to 8: the search at the address against one search in each of eight directions. A pair counts when both searches returned three or more businesses. `{d}` = 0.1, 0.25, 0.5, 1, 2 |
+| `same_top3_share_{d}mi` | Share of those comparisons with the same three businesses in the top 3, in any order |
+| `no_business_shared_{d}mi` | Share with no top-3 business in common |
+| `avg_shared_of_3_{d}mi` | Average number of top-3 businesses in common, 0 to 3 |
+| `same_first_share_{d}mi` | Share with the same #1 |
+
+For a figure over many rows, weight each share by its `compared_{d}mi`.
+
+## How it was measured
+
+- **Sample.** 10 trades (dentist, plumber, personal injury lawyer, auto repair, hair salon, coffee shop, veterinarian,
+  roofer, gym, real estate agent) in 10 cities (New York, Los Angeles, Chicago, Houston, Phoenix, Miami, Denver,
+  Seattle, Atlanta, Boise). For each of the 100 pairs, 5 businesses were drawn at random from the first 20 Google Maps
+  results downtown, and no business was drawn twice.
+- **Searches.** 57 per business: one at its own pin and one in each of eight directions at 0.1, 0.25, 0.5, 1, 2, 4 and 8
+  miles. The plain trade word, English, street-level map view (zoom 15), no signed-in user, results to position 100, ads
+  left out. Collected through the DataForSEO Google Maps API on December 11 and 12, 2026.
+- **Repeats.** On December 22, 2026 each of the 464 addresses was searched three more times, with one more search a tenth
+  of a mile away: 1,856 searches. The file holds the two that ran within a minute.
+- **Range.** The 65% has a 95% range of 60% to 70%, from 2,000 redraws of the 100 trade and city groups.
+
+## Limits
+
+- US cities, mostly their central parts, and one search word per trade. Small towns and other countries were not measured.
+- A few days in December 2026. Time of day and opening hours can change results.
+- The businesses were drawn from those already ranking near downtown. They are not a census of all businesses.
+- Google Maps results, not the map pack in Google Search, which is close but not identical. A signed-in user can see
+  something else.
+- Business names, addresses, coordinates and Google IDs are left out. The review count, rating and photo count are as
+  Google showed them, so a row can still resemble a listing you know. Please don't use the files to single out a business.
+
+## What the files can't show
+
+These published numbers come from the raw searches. Those hold business names and IDs, so they are not public, and
+`verify.py` can't check these numbers:
+
+- Everything in [How many Google reviews you need](https://pinheat.com/how-many-google-reviews), and the two review
+  columns in the table above.
+- The counts in [Businesses without websites](https://pinheat.com/businesses-without-websites), and the last column in
+  the table above. The 500 businesses in the radius file were drawn from the same results: 16% of them have no website.
+- In the [radius study](https://pinheat.com/google-maps-ranking-radius-study): the share of searches with the business at
+  #11 to #100 or outside the first 100 away from its pin, the distance to the #1 result, the downtown ranks of the 36
+  businesses left out, and the check of the map view.
+- In the [changes study](https://pinheat.com/google-maps-ranking-changes-by-location): the second test of December 22
+  (59%), the repeats after ten minutes and eleven days, the repeats within the main run, the number of different
+  businesses around one address, and the comparison of distance with reviews. Also, the study says a #1 business is still
+  #1 in 6% of searches one mile away; this file gives 5%, because it leaves out searches with fewer than three results.
+
+For one trade or one city, or a question about the method: support@pinheat.com.
+
+## Cite
+
+> PinHeat (2026). Google Maps ranking data: 500 US businesses, December 2026.
+> https://pinheat.com/google-maps-ranking-changes-by-location (files: https://github.com/pinheat/google-maps-ranking-data)
+
+Please credit PinHeat and link to the study you use.
+
+## License
+
+Data and text: [CC BY 4.0](LICENSE). `verify.py`: [CC0](https://creativecommons.org/publicdomain/zero/1.0/), no credit needed.
+
+Published by [PinHeat](https://pinheat.com), a geo-grid Google Maps rank tracker.
