@@ -2,7 +2,7 @@
 
 How far a top-3 Google Maps ranking reaches, and how much the results change when the searcher moves. Measured by
 [PinHeat](https://pinheat.com) with 28,500 Google Maps searches around 500 businesses in 10 trades and 10 US cities,
-and 1,856 repeat searches. Two CSV files, free to use under CC BY 4.0.
+and 1,856 follow-up searches. Two CSV files, free to use under CC BY 4.0.
 
 ## What the data shows
 
