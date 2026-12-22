@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite it as below and link to the study you use."
+type: dataset
+title: "Google Maps ranking data: 500 US businesses, December 2026"
+abstract: >-
+  How far a top-3 Google Maps ranking reaches and how much the results change when the searcher moves, measured with
+  28,500 Google Maps searches around 500 businesses in 10 trades and 10 US cities on December 11 and 12, 2026, and
+  1,856 repeat searches on December 22, 2026. Two CSV files without business names or IDs.
+authors:
+  - name: PinHeat
+    website: "https://pinheat.com"
+    email: support@pinheat.com
+version: "2026.12"
+date-released: "2026-12-23"
+license: CC-BY-4.0
+url: "https://pinheat.com/google-maps-ranking-changes-by-location"
+repository-code: "https://github.com/pinheat/google-maps-ranking-data"
+keywords:
+  - Google Maps
+  - local SEO
+  - local search
+  - search rankings
+  - Google Business Profile
+  - Google reviews
+  - geo-grid
