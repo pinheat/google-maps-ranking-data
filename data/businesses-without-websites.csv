@@ -1,0 +1,51 @@
+category,google_reviews,listings,no_website,social_page_instead
+dentist,0,33,19,0
+dentist,1 to 9,17,2,0
+dentist,10 to 49,14,2,0
+dentist,50 to 199,39,2,0
+dentist,200 or more,97,0,0
+plumber,0,9,7,0
+plumber,1 to 9,55,22,0
+plumber,10 to 49,58,13,0
+plumber,50 to 199,49,5,0
+plumber,200 or more,27,1,0
+personal injury lawyer,0,1,0,0
+personal injury lawyer,1 to 9,19,1,0
+personal injury lawyer,10 to 49,50,1,0
+personal injury lawyer,50 to 199,77,0,0
+personal injury lawyer,200 or more,53,0,0
+auto repair,0,42,35,2
+auto repair,1 to 9,39,21,0
+auto repair,10 to 49,29,12,1
+auto repair,50 to 199,41,18,0
+auto repair,200 or more,49,1,0
+hair salon,0,16,8,0
+hair salon,1 to 9,10,3,1
+hair salon,10 to 49,57,16,2
+hair salon,50 to 199,56,8,1
+hair salon,200 or more,61,5,0
+coffee shop,0,7,6,0
+coffee shop,1 to 9,7,4,0
+coffee shop,10 to 49,35,10,1
+coffee shop,50 to 199,50,5,2
+coffee shop,200 or more,101,3,1
+veterinarian,0,22,9,0
+veterinarian,1 to 9,26,4,0
+veterinarian,10 to 49,20,1,0
+veterinarian,50 to 199,39,2,0
+veterinarian,200 or more,61,0,0
+roofer,0,24,14,0
+roofer,1 to 9,52,19,0
+roofer,10 to 49,66,10,0
+roofer,50 to 199,33,2,0
+roofer,200 or more,6,0,0
+gym,0,29,10,0
+gym,1 to 9,16,5,1
+gym,10 to 49,36,3,1
+gym,50 to 199,55,2,0
+gym,200 or more,64,0,0
+real estate agent,0,43,9,0
+real estate agent,1 to 9,37,5,0
+real estate agent,10 to 49,73,3,1
+real estate agent,50 to 199,36,3,1
+real estate agent,200 or more,11,0,0
