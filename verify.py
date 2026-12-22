@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: CC0-1.0
-"""Recompute the numbers in README.md from the two CSV files, and stop if one differs.
+"""Recompute the numbers in README.md from the CSV files, and stop if one differs.
 
     python3 verify.py
 
@@ -43,13 +43,15 @@ def moved(rows, what, d):
 
 radius = load("google-maps-ranking-radius-study.csv")
 changes = load("google-maps-ranking-changes-by-location.csv")
+sites = load("businesses-without-websites.csv")
+cities = load("businesses-without-websites-by-city.csv")
 main = [r for r in radius if r["in_main_analysis"] == "true"]
 
 # The files themselves.
 assert len(radius) == 500 and len(main) == len(changes) == 464
 for key in ("category", "city", "miles_from_downtown"):
     assert [r[key] for r in main] == [r[key] for r in changes], "rows of the two files do not line up"
-for column in [*radius[0], *changes[0]]:
+for column in [*radius[0], *changes[0], *sites[0], *cities[0]]:
     name = "`" + re.sub(r"_[\d.]+mi$", "_{d}mi", column) + "`"
     assert name in README, f"column not described: {name}"
 
@@ -73,7 +75,8 @@ check(f"different in {pct(100 - moved(changes, 'same_top3_share', '0.5'))}% of s
 first = [c for m, c in zip(main, changes) if m["rank_at_own_pin"] == "1"]
 check(f"still #1 in {pct(moved(first, 'same_first_share', '0.1'))}% of searches a tenth of a mile away, "
       f"and in {pct(moved(first, 'same_first_share', '0.5'))}% half a mile away")
-check(f"this file gives {pct(moved(first, 'same_first_share', '1'))}%")
+kept = sum(round(int(c["compared_1mi"]) * float(c["same_first_share_1mi"])) for c in first if c["same_first_share_1mi"])
+check(f"From this file you get {pct(moved(first, 'same_first_share', '1'))}% ({kept} of {sum(int(c['compared_1mi']) for c in first):,})")
 
 # 95% range of the 65%: redraw the 100 trade and city groups 2,000 times (the study's own generator and seed).
 groups = {}
@@ -93,11 +96,29 @@ for _ in range(2000):
 draws.sort()
 check(f"95% range of {pct(draws[50])}% to {pct(draws[1949])}%")
 
-# The table by trade: its first three number columns.
+# Listings without a website.
+def total(rows, column):
+    return sum(int(r[column]) for r in rows)
+
+
+def no_site(trade):
+    rows = [r for r in sites if r["category"] == trade]
+    return pct(100 * total(rows, "no_website") / total(rows, "listings"))
+
+
+assert len(sites) == 50 and len(cities) == 10
+for column in ("listings", "no_website", "social_page_instead"):
+    assert total(sites, column) == total(cities, column), "the two website files do not add up to the same"
+none, listings = total(sites, "no_website"), total(sites, "listings")
+check(f"{none} of {listings:,} listings ({pct(100 * none / listings)}%) had no website. Another {total(sites, 'social_page_instead')} linked")
+check(f"It was {no_site('auto repair')}% of the auto repair shops and {no_site('personal injury lawyer')}% of the personal injury law firms.")
+
+# The table by trade, without its two review columns.
 for trade in sorted({r["category"] for r in main}):
     rows = [r for r in main if r["category"] == trade]
     same = moved([r for r in changes if r["category"] == trade], "same_top3_share", "0.1")
     check(f"| {trade.capitalize()} | {len(rows)} | {pct(near(rows, 'top3_share_1mi'))}% | {pct(same)}% |")
+    line = next(x for x in README.split(" | | ") if x.startswith(f"{trade.capitalize()} | {len(rows)} |"))
+    assert line.split(" | ")[6].startswith(f"{no_site(trade)}%"), f"no website, {trade}: {no_site(trade)}%"
 
-check(f"{pct(100 * sum(r['has_website'] == 'false' for r in radius) / len(radius))}% of them have no website")
 print("\nAll numbers above match README.md.")
