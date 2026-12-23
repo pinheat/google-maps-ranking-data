@@ -2,7 +2,7 @@
 
 How far a top-3 Google Maps ranking reaches, and how much the results change when the searcher moves. Measured by
 [PinHeat](https://pinheat.com) with 28,500 Google Maps searches around 500 businesses in 10 trades and 10 US cities,
-and 1,856 follow-up searches. Four CSV files, free to use under CC BY 4.0.
+and 2,784 follow-up searches. Five CSV files, free to use under CC BY 4.0.
 
 ## What the data shows
 
@@ -16,7 +16,9 @@ and 1,856 follow-up searches. Four CSV files, free to use under CC BY 4.0.
 **A two-minute walk changes the top 3 in about two of three searches** ([study](https://pinheat.com/google-maps-ranking-changes-by-location))
 
 - A tenth of a mile (160 m) from an address, Google Maps showed a different top 3 in 65% of searches.
-- The same search repeated on the same spot within a minute showed a different top 3 in 14%.
+- The same search repeated on the same spot within a minute showed a different top 3 in 14%. A second run of that test, with
+  the map setting PinHeat's scans use, showed a different top 3 in 17% of 464 repeats
+  ([how accurate is PinHeat?](https://pinheat.com/how-accurate-is-pinheat)).
 - Half a mile away the top 3 was different in 94% of searches. One mile away it was 98.5%, and in 60% not one business was the same.
 - Businesses that were #1 at their own address were still #1 in 68% of searches a tenth of a mile away, and in 13% half a mile away.
 
@@ -59,6 +61,7 @@ come from the CSV files.
 | --- | --- | --- |
 | [data/google-maps-ranking-radius-study.csv](data/google-maps-ranking-radius-study.csv) | 500 | One row per business: profile facts, rank at its own address, how far its top 3 and top 10 reach |
 | [data/google-maps-ranking-changes-by-location.csv](data/google-maps-ranking-changes-by-location.csv) | 464 | One row per address: how much of the top 3 is the same at 0.1 to 2 miles, and on a repeat |
+| [data/google-maps-repeat-searches.csv](data/google-maps-repeat-searches.csv) | 464 | One row per address: the same search twice within a minute, with the map setting PinHeat's scans use |
 | [data/businesses-without-websites.csv](data/businesses-without-websites.csv) | 50 | Counts per trade and review count: listings checked, without a website, with a social page instead |
 | [data/businesses-without-websites-by-city.csv](data/businesses-without-websites-by-city.csv) | 10 | The same counts per city |
 | [verify.py](verify.py) | | Recomputes the numbers above from the files and compares them with this page |
@@ -67,6 +70,7 @@ come from the CSV files.
 The CSV files are the same as on pinheat.com
 ([radius](https://pinheat.com/research/google-maps-ranking-radius-study.csv),
 [changes](https://pinheat.com/research/google-maps-ranking-changes-by-location.csv),
+[repeats](https://pinheat.com/research/google-maps-repeat-searches.csv),
 [no website](https://pinheat.com/research/businesses-without-websites.csv),
 [no website by city](https://pinheat.com/research/businesses-without-websites-by-city.csv)). Check the numbers yourself, with
 Python 3 and nothing to install:
@@ -114,6 +118,14 @@ python3 verify.py
 
 For a figure over many rows, weight each share by its `compared_{d}mi`.
 
+### google-maps-repeat-searches.csv
+
+| Column | Meaning |
+| --- | --- |
+| `category`, `city`, `miles_from_downtown` | As above, with the rows in the same order as in the changes file |
+| `repeat_shared_of_3`, `repeat_same_first` | As in the changes file, for the two searches of December 23, 2026 |
+| `repeat_same_pin_color` | `true` when the business at that address was in the same group in both searches: #1 to #3, #4 to #10, lower, or not found |
+
 ### businesses-without-websites.csv and businesses-without-websites-by-city.csv
 
 | Column | Meaning |
@@ -138,7 +150,12 @@ There is no row per listing, and no table of trade by city by reviews: 61 of tho
   left out. Collected through the DataForSEO Google Maps API on December 11 and 12, 2026.
 - **Websites.** Counted on the 100 downtown searches of December 11 that the sample was drawn from, all first 20 results.
 - **Repeats.** On December 22, 2026 each of the 464 addresses was searched three more times, with one more search a tenth
-  of a mile away: 1,856 searches. The file holds the two that ran within a minute.
+  of a mile away: 1,856 searches. The changes file holds the two that ran within a minute.
+- **Repeats with the other map setting.** On December 23, 2026 each of the 464 addresses was searched twice more: 928 searches,
+  the two of a pair at most 79 seconds apart. The searches in the radius and changes files took businesses from the map on screen
+  (`search_this_area` on, the default of the API). These have it off, as in PinHeat's scans, so Google can add businesses from
+  outside it. They ran at about 3 am New York time, the first repeats in mid-afternoon. The two results, 17% and 14%, are close
+  enough to be chance.
 - **Range.** The 65% has a 95% range of 60% to 70%, from 2,000 redraws of the 100 trade and city groups.
 
 ## Limits

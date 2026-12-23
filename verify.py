@@ -43,15 +43,16 @@ def moved(rows, what, d):
 
 radius = load("google-maps-ranking-radius-study.csv")
 changes = load("google-maps-ranking-changes-by-location.csv")
+repeats = load("google-maps-repeat-searches.csv")
 sites = load("businesses-without-websites.csv")
 cities = load("businesses-without-websites-by-city.csv")
 main = [r for r in radius if r["in_main_analysis"] == "true"]
 
 # The files themselves.
-assert len(radius) == 500 and len(main) == len(changes) == 464
+assert len(radius) == 500 and len(main) == len(changes) == len(repeats) == 464
 for key in ("category", "city", "miles_from_downtown"):
-    assert [r[key] for r in main] == [r[key] for r in changes], "rows of the two files do not line up"
-for column in [*radius[0], *changes[0], *sites[0], *cities[0]]:
+    assert [r[key] for r in main] == [r[key] for r in changes] == [r[key] for r in repeats], "rows of the files do not line up"
+for column in [*radius[0], *changes[0], *repeats[0], *sites[0], *cities[0]]:
     name = "`" + re.sub(r"_[\d.]+mi$", "_{d}mi", column) + "`"
     assert name in README, f"column not described: {name}"
 
@@ -70,6 +71,8 @@ check(f"one mile away in {pct(near(many, 'top3_share_1mi'))}% of searches, those
 check(f"different top 3 in {pct(100 - moved(changes, 'same_top3_share', '0.1'))}% of searches")
 again = [r["repeat_shared_of_3"] for r in changes if r["repeat_shared_of_3"]]
 check(f"different top 3 in {pct(100 - 100 * again.count('3') / len(again))}%.")
+now = [r["repeat_shared_of_3"] for r in repeats]
+check(f"different top 3 in {pct(100 - 100 * now.count('3') / len(now))}% of {len(now)} repeats")
 check(f"different in {pct(100 - moved(changes, 'same_top3_share', '0.5'))}% of searches. One mile away it was "
       f"{100 - moved(changes, 'same_top3_share', '1'):.1f}%, and in {pct(moved(changes, 'no_business_shared', '1'))}% not one")
 first = [c for m, c in zip(main, changes) if m["rank_at_own_pin"] == "1"]
