@@ -26,7 +26,7 @@ and 1,856 follow-up searches. Four CSV files, free to use under CC BY 4.0.
 - In 18% of searches, #1 had the most reviews of the top 10.
 - 20% of the top-3 places went to businesses with fewer than 20 reviews.
 
-**About 1 in 6 of the first 20 Google Maps results had no website** ([study](https://pinheat.com/businesses-without-websites))
+**About 1 in 6 of the first 20 Google Maps results had no website** ([statistics by trade, reviews and city](https://pinheat.com/small-business-website-statistics))
 
 - On December 11, 2026 we read the first 20 Google Maps results for 10 trades, searched from the downtowns of 10 US
   cities: 331 of 1,947 listings (17%) had no website. Another 15 linked to a social page instead.
