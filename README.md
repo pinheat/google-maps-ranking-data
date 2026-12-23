@@ -2,7 +2,7 @@
 
 How far a top-3 Google Maps ranking reaches, and how much the results change when the searcher moves. Measured by
 [PinHeat](https://pinheat.com) with 28,500 Google Maps searches around 500 businesses in 10 trades and 10 US cities,
-and 2,784 follow-up searches. Five CSV files, free to use under CC BY 4.0.
+and 2,784 follow-up searches. Eight CSV files, free to use under CC BY 4.0.
 
 ## What the data shows
 
@@ -27,6 +27,14 @@ and 2,784 follow-up searches. Five CSV files, free to use under CC BY 4.0.
 - Across 26,690 searches, the median business at #1 to #3 had 113 Google reviews. At #4 to #10 it had 62.
 - In 18% of searches, #1 had the most reviews of the top 10.
 - 20% of the top-3 places went to businesses with fewer than 20 reviews.
+
+**A business with fewer reviews that ranks higher is usually the closer one** ([study](https://pinheat.com/competitors-with-fewer-reviews-rank-higher))
+
+- We compared the businesses of each top 10 two at a time. The one with fewer reviews ranked higher in 46% of 233,907 pairs,
+  and in 79% of those cases it was the closer one to the searcher.
+- About equally far away, ten times the reviews or more won 67% of the pairs.
+- Three times as far away or more, ten times the reviews or more still lost in 72% of 12,530 pairs. In the larger run with
+  the narrower map setting it was 68% of 45,529 pairs.
 
 **About 1 in 6 of the first 20 Google Maps results had no website** ([statistics by trade, reviews and city](https://pinheat.com/small-business-website-statistics))
 
@@ -62,6 +70,9 @@ come from the CSV files.
 | [data/google-maps-ranking-radius-study.csv](data/google-maps-ranking-radius-study.csv) | 500 | One row per business: profile facts, rank at its own address, how far its top 3 and top 10 reach |
 | [data/google-maps-ranking-changes-by-location.csv](data/google-maps-ranking-changes-by-location.csv) | 464 | One row per address: how much of the top 3 is the same at 0.1 to 2 miles, and on a repeat |
 | [data/google-maps-repeat-searches.csv](data/google-maps-repeat-searches.csv) | 464 | One row per address: the same search twice within a minute, with the map setting PinHeat's scans use |
+| [data/closer-or-more-reviews.csv](data/closer-or-more-reviews.csv) | 24 | How often the farther business with more reviews ranks higher, by distance and by reviews |
+| [data/closer-or-more-reviews-by-trade.csv](data/closer-or-more-reviews-by-trade.csv) | 240 | The same for each of the ten trades |
+| [data/fewer-reviews-rank-higher.csv](data/fewer-reviews-rank-higher.csv) | 22 | How often the business with fewer reviews ranks higher, and how often it is the closer one, per trade |
 | [data/businesses-without-websites.csv](data/businesses-without-websites.csv) | 50 | Counts per trade and review count: listings checked, without a website, with a social page instead |
 | [data/businesses-without-websites-by-city.csv](data/businesses-without-websites-by-city.csv) | 10 | The same counts per city |
 | [verify.py](verify.py) | | Recomputes the numbers above from the files and compares them with this page |
@@ -71,6 +82,9 @@ The CSV files are the same as on pinheat.com
 ([radius](https://pinheat.com/research/google-maps-ranking-radius-study.csv),
 [changes](https://pinheat.com/research/google-maps-ranking-changes-by-location.csv),
 [repeats](https://pinheat.com/research/google-maps-repeat-searches.csv),
+[closer or more reviews](https://pinheat.com/research/closer-or-more-reviews.csv),
+[the same by trade](https://pinheat.com/research/closer-or-more-reviews-by-trade.csv),
+[fewer reviews](https://pinheat.com/research/fewer-reviews-rank-higher.csv),
 [no website](https://pinheat.com/research/businesses-without-websites.csv),
 [no website by city](https://pinheat.com/research/businesses-without-websites-by-city.csv)). Check the numbers yourself, with
 Python 3 and nothing to install:
@@ -126,6 +140,31 @@ For a figure over many rows, weight each share by its `compared_{d}mi`.
 | `repeat_shared_of_3`, `repeat_same_first` | As in the changes file, for the two searches of December 23, 2026 |
 | `repeat_same_pin_color` | `true` when the business at that address was in the same group in both searches: #1 to #3, #4 to #10, lower, or not found |
 
+### closer-or-more-reviews.csv and closer-or-more-reviews-by-trade.csv
+
+Each row counts pairs of businesses from the same top 10 in which the farther business has more reviews.
+
+| Column | Meaning |
+| --- | --- |
+| `run` | `main`: 26,690 searches around 500 businesses, businesses taken from the map on screen. `scan setting`: 5,700 searches around 100 businesses with the map setting of PinHeat's scans |
+| `trade` | In the second file |
+| `distance_of_farther_business` | How many times as far from the searcher as the closer one. 0.02 miles are added to both distances, so that a shop next door doesn't count as ten times as far |
+| `reviews_of_farther_business` | How many times the reviews of the closer one |
+| `pairs` | Number of pairs |
+| `farther_ranks_higher_percent` | Share of those pairs with the farther business ranked higher, 0 to 100 |
+| `range_low`, `range_high` | 95% range, from redraws of the trade and city groups. Only in the first file |
+
+### fewer-reviews-rank-higher.csv
+
+| Column | Meaning |
+| --- | --- |
+| `run` | As above |
+| `trade` | `all` or one of the ten |
+| `pairs` | Pairs of businesses from the same top 10 with different review counts |
+| `fewer_reviews_ranks_higher_percent` | Share of those pairs in which the one with fewer reviews ranks higher, with `range_low` and `range_high` |
+| `of_those_closer_percent` | Share of those cases in which it is the closer one, with `closer_range_low` and `closer_range_high` |
+| `closer_when_it_ranks_lower_percent` | For comparison: how often it is the closer one when it ranks lower |
+
 ### businesses-without-websites.csv and businesses-without-websites-by-city.csv
 
 | Column | Meaning |
@@ -157,6 +196,9 @@ There is no row per listing, and no table of trade by city by reviews: 61 of tho
   outside it. They ran at about 3 am New York time, the first repeats in mid-afternoon. The two results, 17% and 14%, are close
   enough to be chance.
 - **Range.** The 65% has a 95% range of 60% to 70%, from 2,000 redraws of the 100 trade and city groups.
+
+- **Pairs.** Every two businesses in a full top 10 with different review counts. Listings without a review or without a
+  position on the map are left out. Distance is a straight line from the spot of the search to the business.
 
 ## Limits
 

@@ -1,0 +1,23 @@
+run,trade,pairs,fewer_reviews_ranks_higher_percent,range_low,range_high,of_those_closer_percent,closer_range_low,closer_range_high,closer_when_it_ranks_lower_percent
+main,all,897506,43.37,42.36,44.28,73.73,72.4,75.36,44.99
+main,auto repair,95211,44.33,42.34,46.06,67.79,65.06,70.51,46.22
+main,coffee shop,115004,50.68,49.33,51.97,67.1,64.99,68.94,36.62
+main,dentist,97423,42.16,40.82,43.47,82.12,80.13,83.74,44.29
+main,gym,94382,43.31,41.87,44.66,76.29,73.54,79.5,46.29
+main,hair salon,108590,45.31,44,46.7,77.03,73.99,79.93,46.75
+main,personal injury lawyer,94887,42.06,40.93,43.3,75.62,72.6,78.47,50.63
+main,plumber,78187,38.58,36.11,41.64,69.58,65.63,72.94,44.49
+main,real estate agent,82832,44.76,43.83,45.82,77.5,74.97,79.95,48.97
+main,roofer,66961,39.5,37.23,42.29,73.15,70.43,75.52,42.83
+main,veterinarian,64029,37.48,33.91,40.83,71.64,64.59,77.02,42.3
+scan setting,all,233907,46.31,45.53,47.11,79.08,77.54,80.56,45.39
+scan setting,auto repair,22941,47.03,45.22,49.22,72.47,67.23,76.97,44.64
+scan setting,coffee shop,24965,50.8,49.27,52.36,68.27,65.96,70.66,35.02
+scan setting,dentist,23945,46.42,44.57,48.23,82.41,79.82,84.81,42.27
+scan setting,gym,22119,45.12,43.03,47.02,82.45,79.9,84.46,46.75
+scan setting,hair salon,23819,45.72,43.88,47.52,78.1,75.1,81.13,47.01
+scan setting,personal injury lawyer,24849,45.14,43.7,46.49,78.76,76.54,80.8,50.57
+scan setting,plumber,23960,44.57,42.16,46.73,80.87,78.82,83.01,46.74
+scan setting,real estate agent,19400,46.35,44.81,48.07,78.94,76.39,81.78,50.78
+scan setting,roofer,23209,45.21,42.92,48.15,84.09,80.86,87.3,50.13
+scan setting,veterinarian,24700,46.47,43.39,49.55,86.2,83.07,88.72,40.38

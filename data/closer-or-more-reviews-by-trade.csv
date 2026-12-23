@@ -1,0 +1,241 @@
+run,trade,distance_of_farther_business,reviews_of_farther_business,pairs,farther_ranks_higher_percent
+main,auto repair,up to 1.5 times,1 to 2 times,5373,47.44
+main,auto repair,up to 1.5 times,2 to 5 times,6368,54.26
+main,auto repair,up to 1.5 times,5 to 10 times,3319,58.66
+main,auto repair,up to 1.5 times,10 times or more,6398,63.68
+main,auto repair,1.5 to 3 times,1 to 2 times,4293,37.64
+main,auto repair,1.5 to 3 times,2 to 5 times,5341,40.5
+main,auto repair,1.5 to 3 times,5 to 10 times,2939,44.54
+main,auto repair,1.5 to 3 times,10 times or more,7120,51.57
+main,auto repair,3 times or more,1 to 2 times,2234,24.49
+main,auto repair,3 times or more,2 to 5 times,2749,26.99
+main,auto repair,3 times or more,5 to 10 times,1797,29.16
+main,auto repair,3 times or more,10 times or more,5178,36.67
+main,coffee shop,up to 1.5 times,1 to 2 times,6900,44.72
+main,coffee shop,up to 1.5 times,2 to 5 times,7796,44.13
+main,coffee shop,up to 1.5 times,5 to 10 times,4529,41.86
+main,coffee shop,up to 1.5 times,10 times or more,7616,47.52
+main,coffee shop,1.5 to 3 times,1 to 2 times,5615,29.42
+main,coffee shop,1.5 to 3 times,2 to 5 times,6574,30.24
+main,coffee shop,1.5 to 3 times,5 to 10 times,3903,27.95
+main,coffee shop,1.5 to 3 times,10 times or more,7121,32.26
+main,coffee shop,3 times or more,1 to 2 times,2297,15.93
+main,coffee shop,3 times or more,2 to 5 times,2593,17.86
+main,coffee shop,3 times or more,5 to 10 times,1613,17.23
+main,coffee shop,3 times or more,10 times or more,3323,17.88
+main,dentist,up to 1.5 times,1 to 2 times,9066,43.34
+main,dentist,up to 1.5 times,2 to 5 times,7587,56.06
+main,dentist,up to 1.5 times,5 to 10 times,3165,64.74
+main,dentist,up to 1.5 times,10 times or more,5785,80.59
+main,dentist,1.5 to 3 times,1 to 2 times,6056,20.79
+main,dentist,1.5 to 3 times,2 to 5 times,6108,28.31
+main,dentist,1.5 to 3 times,5 to 10 times,3071,37.51
+main,dentist,1.5 to 3 times,10 times or more,6750,57.51
+main,dentist,3 times or more,1 to 2 times,2123,7.58
+main,dentist,3 times or more,2 to 5 times,2306,11.36
+main,dentist,3 times or more,5 to 10 times,1358,13.55
+main,dentist,3 times or more,10 times or more,5311,26.96
+main,gym,up to 1.5 times,1 to 2 times,5650,44.87
+main,gym,up to 1.5 times,2 to 5 times,6339,55.39
+main,gym,up to 1.5 times,5 to 10 times,3310,61.63
+main,gym,up to 1.5 times,10 times or more,5497,71.95
+main,gym,1.5 to 3 times,1 to 2 times,5270,29.96
+main,gym,1.5 to 3 times,2 to 5 times,6349,36.21
+main,gym,1.5 to 3 times,5 to 10 times,3692,38.65
+main,gym,1.5 to 3 times,10 times or more,7271,56
+main,gym,3 times or more,1 to 2 times,2551,19.17
+main,gym,3 times or more,2 to 5 times,3043,22.67
+main,gym,3 times or more,5 to 10 times,2031,25.41
+main,gym,3 times or more,10 times or more,4950,33.45
+main,hair salon,up to 1.5 times,1 to 2 times,8986,44.9
+main,hair salon,up to 1.5 times,2 to 5 times,9691,53.53
+main,hair salon,up to 1.5 times,5 to 10 times,4492,65.69
+main,hair salon,up to 1.5 times,10 times or more,5209,71.97
+main,hair salon,1.5 to 3 times,1 to 2 times,6099,27.25
+main,hair salon,1.5 to 3 times,2 to 5 times,7544,32.44
+main,hair salon,1.5 to 3 times,5 to 10 times,4789,41.93
+main,hair salon,1.5 to 3 times,10 times or more,6781,50.7
+main,hair salon,3 times or more,1 to 2 times,2255,12.64
+main,hair salon,3 times or more,2 to 5 times,3134,16.21
+main,hair salon,3 times or more,5 to 10 times,2162,18.55
+main,hair salon,3 times or more,10 times or more,4520,24.2
+main,personal injury lawyer,up to 1.5 times,1 to 2 times,7829,45.4
+main,personal injury lawyer,up to 1.5 times,2 to 5 times,9454,58.74
+main,personal injury lawyer,up to 1.5 times,5 to 10 times,4885,64.65
+main,personal injury lawyer,up to 1.5 times,10 times or more,6784,72.42
+main,personal injury lawyer,1.5 to 3 times,1 to 2 times,4031,27.76
+main,personal injury lawyer,1.5 to 3 times,2 to 5 times,6090,34.73
+main,personal injury lawyer,1.5 to 3 times,5 to 10 times,3834,41.78
+main,personal injury lawyer,1.5 to 3 times,10 times or more,6836,52.57
+main,personal injury lawyer,3 times or more,1 to 2 times,1158,21.68
+main,personal injury lawyer,3 times or more,2 to 5 times,1823,23.04
+main,personal injury lawyer,3 times or more,5 to 10 times,1338,23.47
+main,personal injury lawyer,3 times or more,10 times or more,3955,31.48
+main,plumber,up to 1.5 times,1 to 2 times,2326,49.61
+main,plumber,up to 1.5 times,2 to 5 times,3300,58.55
+main,plumber,up to 1.5 times,5 to 10 times,1732,65.3
+main,plumber,up to 1.5 times,10 times or more,4417,76.16
+main,plumber,1.5 to 3 times,1 to 2 times,2366,35.63
+main,plumber,1.5 to 3 times,2 to 5 times,3059,45.05
+main,plumber,1.5 to 3 times,5 to 10 times,1716,49.18
+main,plumber,1.5 to 3 times,10 times or more,4973,66.68
+main,plumber,3 times or more,1 to 2 times,3161,31.67
+main,plumber,3 times or more,2 to 5 times,5024,34.55
+main,plumber,3 times or more,5 to 10 times,3175,40.94
+main,plumber,3 times or more,10 times or more,7105,47.4
+main,real estate agent,up to 1.5 times,1 to 2 times,6804,46.69
+main,real estate agent,up to 1.5 times,2 to 5 times,7563,57.4
+main,real estate agent,up to 1.5 times,5 to 10 times,3559,67.04
+main,real estate agent,up to 1.5 times,10 times or more,4691,72.65
+main,real estate agent,1.5 to 3 times,1 to 2 times,3629,24.77
+main,real estate agent,1.5 to 3 times,2 to 5 times,5306,31.36
+main,real estate agent,1.5 to 3 times,5 to 10 times,3376,40.11
+main,real estate agent,1.5 to 3 times,10 times or more,5986,53.39
+main,real estate agent,3 times or more,1 to 2 times,1513,17.78
+main,real estate agent,3 times or more,2 to 5 times,2329,16.06
+main,real estate agent,3 times or more,5 to 10 times,1668,17.69
+main,real estate agent,3 times or more,10 times or more,4714,22.1
+main,roofer,up to 1.5 times,1 to 2 times,3094,52.39
+main,roofer,up to 1.5 times,2 to 5 times,4187,59.23
+main,roofer,up to 1.5 times,5 to 10 times,2459,61.33
+main,roofer,up to 1.5 times,10 times or more,3900,77.23
+main,roofer,1.5 to 3 times,1 to 2 times,2675,33.57
+main,roofer,1.5 to 3 times,2 to 5 times,3666,45.47
+main,roofer,1.5 to 3 times,5 to 10 times,2238,42.23
+main,roofer,1.5 to 3 times,10 times or more,4423,63.37
+main,roofer,3 times or more,1 to 2 times,2155,15.36
+main,roofer,3 times or more,2 to 5 times,2772,21.25
+main,roofer,3 times or more,5 to 10 times,1547,24.31
+main,roofer,3 times or more,10 times or more,3581,31.28
+main,veterinarian,up to 1.5 times,1 to 2 times,4088,51.57
+main,veterinarian,up to 1.5 times,2 to 5 times,3765,57.88
+main,veterinarian,up to 1.5 times,5 to 10 times,1861,63.84
+main,veterinarian,up to 1.5 times,10 times or more,3825,77.54
+main,veterinarian,1.5 to 3 times,1 to 2 times,3553,30.2
+main,veterinarian,1.5 to 3 times,2 to 5 times,3674,40.42
+main,veterinarian,1.5 to 3 times,5 to 10 times,1714,44.98
+main,veterinarian,1.5 to 3 times,10 times or more,4232,64.6
+main,veterinarian,3 times or more,1 to 2 times,1702,23.03
+main,veterinarian,3 times or more,2 to 5 times,1745,30.66
+main,veterinarian,3 times or more,5 to 10 times,1074,30.45
+main,veterinarian,3 times or more,10 times or more,2892,40.66
+scan setting,auto repair,up to 1.5 times,1 to 2 times,1582,47.22
+scan setting,auto repair,up to 1.5 times,2 to 5 times,1860,47.1
+scan setting,auto repair,up to 1.5 times,5 to 10 times,873,51.89
+scan setting,auto repair,up to 1.5 times,10 times or more,1243,65.25
+scan setting,auto repair,1.5 to 3 times,1 to 2 times,1231,34.69
+scan setting,auto repair,1.5 to 3 times,2 to 5 times,1568,33.48
+scan setting,auto repair,1.5 to 3 times,5 to 10 times,763,42.33
+scan setting,auto repair,1.5 to 3 times,10 times or more,1438,44.92
+scan setting,auto repair,3 times or more,1 to 2 times,494,22.27
+scan setting,auto repair,3 times or more,2 to 5 times,687,18.05
+scan setting,auto repair,3 times or more,5 to 10 times,363,20.66
+scan setting,auto repair,3 times or more,10 times or more,1142,26.88
+scan setting,coffee shop,up to 1.5 times,1 to 2 times,1572,41.54
+scan setting,coffee shop,up to 1.5 times,2 to 5 times,1777,42.49
+scan setting,coffee shop,up to 1.5 times,5 to 10 times,1010,41.09
+scan setting,coffee shop,up to 1.5 times,10 times or more,1512,45.97
+scan setting,coffee shop,1.5 to 3 times,1 to 2 times,1254,27.59
+scan setting,coffee shop,1.5 to 3 times,2 to 5 times,1448,30.11
+scan setting,coffee shop,1.5 to 3 times,5 to 10 times,866,28.29
+scan setting,coffee shop,1.5 to 3 times,10 times or more,1468,28.2
+scan setting,coffee shop,3 times or more,1 to 2 times,468,17.95
+scan setting,coffee shop,3 times or more,2 to 5 times,537,16.2
+scan setting,coffee shop,3 times or more,5 to 10 times,360,18.61
+scan setting,coffee shop,3 times or more,10 times or more,688,15.12
+scan setting,dentist,up to 1.5 times,1 to 2 times,2750,40.8
+scan setting,dentist,up to 1.5 times,2 to 5 times,1976,52.07
+scan setting,dentist,up to 1.5 times,5 to 10 times,813,60.27
+scan setting,dentist,up to 1.5 times,10 times or more,1092,72.07
+scan setting,dentist,1.5 to 3 times,1 to 2 times,1664,18.51
+scan setting,dentist,1.5 to 3 times,2 to 5 times,1500,28.6
+scan setting,dentist,1.5 to 3 times,5 to 10 times,779,30.81
+scan setting,dentist,1.5 to 3 times,10 times or more,1377,50.33
+scan setting,dentist,3 times or more,1 to 2 times,560,4.64
+scan setting,dentist,3 times or more,2 to 5 times,563,8.17
+scan setting,dentist,3 times or more,5 to 10 times,365,10.14
+scan setting,dentist,3 times or more,10 times or more,1144,18.88
+scan setting,gym,up to 1.5 times,1 to 2 times,1574,41.99
+scan setting,gym,up to 1.5 times,2 to 5 times,1629,54.45
+scan setting,gym,up to 1.5 times,5 to 10 times,906,59.82
+scan setting,gym,up to 1.5 times,10 times or more,1394,69.73
+scan setting,gym,1.5 to 3 times,1 to 2 times,1247,25.1
+scan setting,gym,1.5 to 3 times,2 to 5 times,1506,31.21
+scan setting,gym,1.5 to 3 times,5 to 10 times,909,32.67
+scan setting,gym,1.5 to 3 times,10 times or more,1781,51.88
+scan setting,gym,3 times or more,1 to 2 times,575,14.09
+scan setting,gym,3 times or more,2 to 5 times,667,16.19
+scan setting,gym,3 times or more,5 to 10 times,541,19.04
+scan setting,gym,3 times or more,10 times or more,1174,26.92
+scan setting,hair salon,up to 1.5 times,1 to 2 times,2123,43.19
+scan setting,hair salon,up to 1.5 times,2 to 5 times,2288,52.14
+scan setting,hair salon,up to 1.5 times,5 to 10 times,1019,66.05
+scan setting,hair salon,up to 1.5 times,10 times or more,1157,69.14
+scan setting,hair salon,1.5 to 3 times,1 to 2 times,1330,27.37
+scan setting,hair salon,1.5 to 3 times,2 to 5 times,1643,33.54
+scan setting,hair salon,1.5 to 3 times,5 to 10 times,971,43.56
+scan setting,hair salon,1.5 to 3 times,10 times or more,1327,48.83
+scan setting,hair salon,3 times or more,1 to 2 times,504,12.9
+scan setting,hair salon,3 times or more,2 to 5 times,692,15.32
+scan setting,hair salon,3 times or more,5 to 10 times,479,15.24
+scan setting,hair salon,3 times or more,10 times or more,1050,25.33
+scan setting,personal injury lawyer,up to 1.5 times,1 to 2 times,2186,41.77
+scan setting,personal injury lawyer,up to 1.5 times,2 to 5 times,2602,54.3
+scan setting,personal injury lawyer,up to 1.5 times,5 to 10 times,1283,59.39
+scan setting,personal injury lawyer,up to 1.5 times,10 times or more,1704,65.79
+scan setting,personal injury lawyer,1.5 to 3 times,1 to 2 times,1066,23.36
+scan setting,personal injury lawyer,1.5 to 3 times,2 to 5 times,1606,30.26
+scan setting,personal injury lawyer,1.5 to 3 times,5 to 10 times,1064,36.37
+scan setting,personal injury lawyer,1.5 to 3 times,10 times or more,1927,49.35
+scan setting,personal injury lawyer,3 times or more,1 to 2 times,277,17.69
+scan setting,personal injury lawyer,3 times or more,2 to 5 times,486,17.49
+scan setting,personal injury lawyer,3 times or more,5 to 10 times,351,19.09
+scan setting,personal injury lawyer,3 times or more,10 times or more,1176,34.95
+scan setting,plumber,up to 1.5 times,1 to 2 times,947,40.02
+scan setting,plumber,up to 1.5 times,2 to 5 times,1237,50.36
+scan setting,plumber,up to 1.5 times,5 to 10 times,787,49.81
+scan setting,plumber,up to 1.5 times,10 times or more,1926,70.51
+scan setting,plumber,1.5 to 3 times,1 to 2 times,848,21.93
+scan setting,plumber,1.5 to 3 times,2 to 5 times,1244,31.91
+scan setting,plumber,1.5 to 3 times,5 to 10 times,813,34.69
+scan setting,plumber,1.5 to 3 times,10 times or more,2654,46.91
+scan setting,plumber,3 times or more,1 to 2 times,692,19.36
+scan setting,plumber,3 times or more,2 to 5 times,998,23.85
+scan setting,plumber,3 times or more,5 to 10 times,648,33.33
+scan setting,plumber,3 times or more,10 times or more,2050,36.93
+scan setting,real estate agent,up to 1.5 times,1 to 2 times,1830,44.81
+scan setting,real estate agent,up to 1.5 times,2 to 5 times,1907,54.43
+scan setting,real estate agent,up to 1.5 times,5 to 10 times,905,64.09
+scan setting,real estate agent,up to 1.5 times,10 times or more,991,72.75
+scan setting,real estate agent,1.5 to 3 times,1 to 2 times,892,25.34
+scan setting,real estate agent,1.5 to 3 times,2 to 5 times,1270,29.84
+scan setting,real estate agent,1.5 to 3 times,5 to 10 times,828,38.29
+scan setting,real estate agent,1.5 to 3 times,10 times or more,1502,51.73
+scan setting,real estate agent,3 times or more,1 to 2 times,282,14.54
+scan setting,real estate agent,3 times or more,2 to 5 times,452,14.82
+scan setting,real estate agent,3 times or more,5 to 10 times,372,16.94
+scan setting,real estate agent,3 times or more,10 times or more,1152,22.22
+scan setting,roofer,up to 1.5 times,1 to 2 times,1435,43.55
+scan setting,roofer,up to 1.5 times,2 to 5 times,1782,55.22
+scan setting,roofer,up to 1.5 times,5 to 10 times,1003,57.83
+scan setting,roofer,up to 1.5 times,10 times or more,1329,73.89
+scan setting,roofer,1.5 to 3 times,1 to 2 times,1131,24.93
+scan setting,roofer,1.5 to 3 times,2 to 5 times,1653,34.42
+scan setting,roofer,1.5 to 3 times,5 to 10 times,1136,37.94
+scan setting,roofer,1.5 to 3 times,10 times or more,2170,53.09
+scan setting,roofer,3 times or more,1 to 2 times,578,14.88
+scan setting,roofer,3 times or more,2 to 5 times,746,13.4
+scan setting,roofer,3 times or more,5 to 10 times,610,20.82
+scan setting,roofer,3 times or more,10 times or more,1625,28.06
+scan setting,veterinarian,up to 1.5 times,1 to 2 times,2535,40.55
+scan setting,veterinarian,up to 1.5 times,2 to 5 times,2001,51.27
+scan setting,veterinarian,up to 1.5 times,5 to 10 times,651,58.22
+scan setting,veterinarian,up to 1.5 times,10 times or more,695,73.67
+scan setting,veterinarian,1.5 to 3 times,1 to 2 times,1991,19.74
+scan setting,veterinarian,1.5 to 3 times,2 to 5 times,1970,24.11
+scan setting,veterinarian,1.5 to 3 times,5 to 10 times,741,31.58
+scan setting,veterinarian,1.5 to 3 times,10 times or more,1066,55.07
+scan setting,veterinarian,3 times or more,1 to 2 times,789,11.53
+scan setting,veterinarian,3 times or more,2 to 5 times,1011,10.58
+scan setting,veterinarian,3 times or more,5 to 10 times,455,22.42
+scan setting,veterinarian,3 times or more,10 times or more,1329,30.47

@@ -1,0 +1,25 @@
+run,distance_of_farther_business,reviews_of_farther_business,pairs,farther_ranks_higher_percent,range_low,range_high
+main,up to 1.5 times,1 to 2 times,60116,46.16,45.08,47.36
+main,up to 1.5 times,2 to 5 times,66050,55.01,53.81,56.43
+main,up to 1.5 times,5 to 10 times,33311,60.8,58.72,63.02
+main,up to 1.5 times,10 times or more,54122,69.7,67.04,72.06
+main,1.5 to 3 times,1 to 2 times,43587,28.91,27.25,30.97
+main,1.5 to 3 times,2 to 5 times,53711,35.25,33.56,37.27
+main,1.5 to 3 times,5 to 10 times,31272,39.98,38.08,42.17
+main,1.5 to 3 times,10 times or more,61493,53.67,51.18,56.25
+main,3 times or more,1 to 2 times,21149,19.35,17.06,21.58
+main,3 times or more,2 to 5 times,27518,22.96,20.71,25.77
+main,3 times or more,5 to 10 times,17763,25.42,22.73,29.06
+main,3 times or more,10 times or more,45529,32.12,29.4,34.53
+scan setting,up to 1.5 times,1 to 2 times,18534,42.44,40.82,43.7
+scan setting,up to 1.5 times,2 to 5 times,19059,51.55,49.97,52.9
+scan setting,up to 1.5 times,5 to 10 times,9250,56.93,54.46,59.03
+scan setting,up to 1.5 times,10 times or more,13043,67.15,65.21,69.14
+scan setting,1.5 to 3 times,1 to 2 times,12654,24.45,22.35,26.16
+scan setting,1.5 to 3 times,2 to 5 times,15408,30.61,28.69,32.34
+scan setting,1.5 to 3 times,5 to 10 times,8870,35.84,33.11,38.05
+scan setting,1.5 to 3 times,10 times or more,16710,48.1,45.55,50.72
+scan setting,3 times or more,1 to 2 times,5219,14.7,12.51,16.74
+scan setting,3 times or more,2 to 5 times,6839,15.62,13.57,17.63
+scan setting,3 times or more,5 to 10 times,4544,20.47,17.44,23.48
+scan setting,3 times or more,10 times or more,12530,27.89,25.88,30.34

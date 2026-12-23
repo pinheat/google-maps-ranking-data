@@ -46,13 +46,16 @@ changes = load("google-maps-ranking-changes-by-location.csv")
 repeats = load("google-maps-repeat-searches.csv")
 sites = load("businesses-without-websites.csv")
 cities = load("businesses-without-websites-by-city.csv")
+closer = load("closer-or-more-reviews.csv")
+closer_trades = load("closer-or-more-reviews-by-trade.csv")
+fewer = load("fewer-reviews-rank-higher.csv")
 main = [r for r in radius if r["in_main_analysis"] == "true"]
 
 # The files themselves.
 assert len(radius) == 500 and len(main) == len(changes) == len(repeats) == 464
 for key in ("category", "city", "miles_from_downtown"):
     assert [r[key] for r in main] == [r[key] for r in changes] == [r[key] for r in repeats], "rows of the files do not line up"
-for column in [*radius[0], *changes[0], *repeats[0], *sites[0], *cities[0]]:
+for column in [*radius[0], *changes[0], *repeats[0], *sites[0], *cities[0], *closer[0], *closer_trades[0], *fewer[0]]:
     name = "`" + re.sub(r"_[\d.]+mi$", "_{d}mi", column) + "`"
     assert name in README, f"column not described: {name}"
 
@@ -98,6 +101,27 @@ for _ in range(2000):
     draws.append(100 * hits / n)
 draws.sort()
 check(f"95% range of {pct(draws[50])}% to {pct(draws[1949])}%")
+
+# Closer, or more reviews.
+def pair(run, far, reviews):
+    row, = [r for r in closer if (r["run"], r["distance_of_farther_business"], r["reviews_of_farther_business"]) == (run, far, reviews)]
+    return int(row["pairs"]), float(row["farther_ranks_higher_percent"])
+
+
+assert (len(closer), len(closer_trades), len(fewer)) == (24, 240, 22)
+for r in closer:  # the ten trades add up to the row for all
+    parts = [t for t in closer_trades if all(t[k] == r[k] for k in ("run", "distance_of_farther_business", "reviews_of_farther_business"))]
+    assert len(parts) == 10 and sum(int(t["pairs"]) for t in parts) == int(r["pairs"]), f"trades do not add up: {r}"
+for run in ("main", "scan setting"):
+    every, *trades = [r for r in fewer if r["run"] == run]
+    assert every["trade"] == "all" and sum(int(r["pairs"]) for r in trades) == int(every["pairs"])
+check(f"ranked higher in {pct(float(every['fewer_reviews_ranks_higher_percent']))}% of {int(every['pairs']):,} pairs, "
+      f"and in {pct(float(every['of_those_closer_percent']))}% of those cases")
+check(f"ten times the reviews or more won {pct(pair('scan setting', 'up to 1.5 times', '10 times or more')[1])}% of the pairs")
+n, won = pair("scan setting", "3 times or more", "10 times or more")
+check(f"ten times the reviews or more still lost in {pct(100 - won)}% of {n:,} pairs")
+n, won = pair("main", "3 times or more", "10 times or more")
+check(f"it was {pct(100 - won)}% of {n:,} pairs")
 
 # Listings without a website.
 def total(rows, column):
