@@ -36,6 +36,13 @@ and 2,784 follow-up searches. Eight CSV files, free to use under CC BY 4.0.
 - Three times as far away or more, ten times the reviews or more still lost in 72% of 12,530 pairs. In the larger run with
   the narrower map setting it was 68% of 45,529 pairs.
 
+**The median Google rating is 4.8 stars, so 4.5 is below average** ([study](https://pinheat.com/average-google-rating))
+
+- We counted 36,597 rated businesses, each once: 70% show more than 4.5 stars and 24% show less. The average is 4.61.
+- 31% show a perfect 5.0: 67% of those with fewer than 10 reviews, 8% of those with 200 or more.
+- The higher-rated of two businesses in the same top 10 ranked higher in 50% of 729,869 pairs. About equally far away
+  with about as many reviews, it was 51% when the ratings were up to 0.3 apart and 56% when they were 0.4 or more apart.
+
 **About 1 in 6 of the first 20 Google Maps results had no website** ([statistics by trade, reviews and city](https://pinheat.com/small-business-website-statistics))
 
 - On December 11, 2026 we read the first 20 Google Maps results for 10 trades, searched from the downtowns of 10 US
@@ -73,6 +80,8 @@ come from the CSV files.
 | [data/closer-or-more-reviews.csv](data/closer-or-more-reviews.csv) | 24 | How often the farther business with more reviews ranks higher, by distance and by reviews |
 | [data/closer-or-more-reviews-by-trade.csv](data/closer-or-more-reviews-by-trade.csv) | 240 | The same for each of the ten trades |
 | [data/fewer-reviews-rank-higher.csv](data/fewer-reviews-rank-higher.csv) | 22 | How often the business with fewer reviews ranks higher, and how often it is the closer one, per trade |
+| [data/google-ratings-by-trade.csv](data/google-ratings-by-trade.csv) | 387 | How many businesses show each rating, per trade and number of reviews |
+| [data/higher-rating-ranks-higher.csv](data/higher-rating-ranks-higher.csv) | 20 | How often the higher-rated of two businesses ranks higher, by how far apart the ratings are |
 | [data/businesses-without-websites.csv](data/businesses-without-websites.csv) | 50 | Counts per trade and review count: listings checked, without a website, with a social page instead |
 | [data/businesses-without-websites-by-city.csv](data/businesses-without-websites-by-city.csv) | 10 | The same counts per city |
 | [verify.py](verify.py) | | Recomputes the numbers above from the files and compares them with this page |
@@ -85,6 +94,8 @@ The CSV files are the same as on pinheat.com
 [closer or more reviews](https://pinheat.com/research/closer-or-more-reviews.csv),
 [the same by trade](https://pinheat.com/research/closer-or-more-reviews-by-trade.csv),
 [fewer reviews](https://pinheat.com/research/fewer-reviews-rank-higher.csv),
+[ratings](https://pinheat.com/research/google-ratings-by-trade.csv),
+[rating and rank](https://pinheat.com/research/higher-rating-ranks-higher.csv),
 [no website](https://pinheat.com/research/businesses-without-websites.csv),
 [no website by city](https://pinheat.com/research/businesses-without-websites-by-city.csv)). Check the numbers yourself, with
 Python 3 and nothing to install:
@@ -164,6 +175,31 @@ Each row counts pairs of businesses from the same top 10 in which the farther bu
 | `fewer_reviews_ranks_higher_percent` | Share of those pairs in which the one with fewer reviews ranks higher, with `range_low` and `range_high` |
 | `of_those_closer_percent` | Share of those cases in which it is the closer one, with `closer_range_low` and `closer_range_high` |
 | `closer_when_it_ranks_lower_percent` | For comparison: how often it is the closer one when it ranks lower |
+
+### google-ratings-by-trade.csv
+
+Every business that stood in a top 10 of the December searches, counted once. 106 rated businesses came up in two trades:
+they count in both, and once in `all`. Restaurants and hotels were not measured.
+
+| Column | Meaning |
+| --- | --- |
+| `trade` | The trade searched, or `all` for the ten together |
+| `google_rating` | The rating shown, 1.0 to 5.0. Empty = no reviews yet |
+| `businesses` | Businesses with this rating |
+| `with_1_to_9_reviews`, `with_10_to_49`, `with_50_to_199`, `with_200_or_more` | The same businesses by number of Google reviews |
+
+### higher-rating-ranks-higher.csv
+
+Two businesses with different ratings from the same top 10, compared two at a time.
+
+| Column | Meaning |
+| --- | --- |
+| `run` | `main`, or `scan setting` for the smaller run with the map setting PinHeat's scans use |
+| `pairs_compared` | `all pairs`, or `similar distance and reviews` for pairs about equally far away with about as many reviews |
+| `rating_difference` | How far apart the two ratings are, in stars |
+| `pairs` | Pairs compared |
+| `higher_rated_ranks_higher_percent` | Share of these pairs in which the higher-rated business ranked higher. 50 = a coin toss |
+| `range_low`, `range_high` | 95% range of that share |
 
 ### businesses-without-websites.csv and businesses-without-websites-by-city.csv
 

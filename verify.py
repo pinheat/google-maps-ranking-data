@@ -49,13 +49,15 @@ cities = load("businesses-without-websites-by-city.csv")
 closer = load("closer-or-more-reviews.csv")
 closer_trades = load("closer-or-more-reviews-by-trade.csv")
 fewer = load("fewer-reviews-rank-higher.csv")
+ratings = load("google-ratings-by-trade.csv")
+stars = load("higher-rating-ranks-higher.csv")
 main = [r for r in radius if r["in_main_analysis"] == "true"]
 
 # The files themselves.
 assert len(radius) == 500 and len(main) == len(changes) == len(repeats) == 464
 for key in ("category", "city", "miles_from_downtown"):
     assert [r[key] for r in main] == [r[key] for r in changes] == [r[key] for r in repeats], "rows of the files do not line up"
-for column in [*radius[0], *changes[0], *repeats[0], *sites[0], *cities[0], *closer[0], *closer_trades[0], *fewer[0]]:
+for column in [*radius[0], *changes[0], *repeats[0], *sites[0], *cities[0], *closer[0], *closer_trades[0], *fewer[0], *ratings[0], *stars[0]]:
     name = "`" + re.sub(r"_[\d.]+mi$", "_{d}mi", column) + "`"
     assert name in README, f"column not described: {name}"
 
@@ -122,6 +124,32 @@ n, won = pair("scan setting", "3 times or more", "10 times or more")
 check(f"ten times the reviews or more still lost in {pct(100 - won)}% of {n:,} pairs")
 n, won = pair("main", "3 times or more", "10 times or more")
 check(f"it was {pct(100 - won)}% of {n:,} pairs")
+
+# Ratings, and what they do for the rank.
+def share(rows, wanted, column="businesses"):
+    return pct(100 * sum(int(r[column]) for r in rows if wanted(float(r["google_rating"]))) / sum(int(r[column]) for r in rows))
+
+
+def higher(pairs, difference):
+    row, = [r for r in stars if (r["run"], r["pairs_compared"], r["rating_difference"]) == ("main", pairs, difference)]
+    return pct(float(row["higher_rated_ranks_higher_percent"])), int(row["pairs"])
+
+
+assert (len(ratings), len(stars)) == (387, 20)
+rated = [r for r in ratings if r["trade"] == "all" and r["google_rating"]]
+count = sum(int(r["businesses"]) for r in rated)
+twice = sum(int(r["businesses"]) for r in ratings if r["trade"] != "all" and r["google_rating"]) - count
+check(f"{twice} rated businesses came up in two trades")
+each = [float(r["google_rating"]) for r in rated for _ in range(int(r["businesses"]))]
+check(f"The median Google rating is {median_low(each)} stars")
+check(f"{count:,} rated businesses, each once: {share(rated, lambda x: x > 4.5)}% show more than 4.5 stars and "
+      f"{share(rated, lambda x: x < 4.5)}% show less. The average is {sum(each) / count:.2f}")
+check(f"{share(rated, lambda x: x == 5)}% show a perfect 5.0: {share(rated, lambda x: x == 5, 'with_1_to_9_reviews')}% of those with "
+      f"fewer than 10 reviews, {share(rated, lambda x: x == 5, 'with_200_or_more')}% of those with 200 or more")
+won, n = higher("all pairs", "any")
+check(f"ranked higher in {won}% of {n:,} pairs")
+check(f"it was {higher('similar distance and reviews', '0.1 to 0.3')[0]}% when the ratings were up to 0.3 apart and "
+      f"{higher('similar distance and reviews', '0.4 or more')[0]}% when they were 0.4 or more apart")
 
 # Listings without a website.
 def total(rows, column):

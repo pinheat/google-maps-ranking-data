@@ -1,0 +1,21 @@
+run,pairs_compared,rating_difference,pairs,higher_rated_ranks_higher_percent,range_low,range_high
+main,all pairs,any,729869,49.89,49.00,50.78
+main,all pairs,0.1 to 0.3,429023,47.92,46.89,48.77
+main,all pairs,0.4 to 0.9,221018,51.26,49.61,52.86
+main,all pairs,1.0 or more,79828,56.69,54.63,59.64
+main,all pairs,0.4 or more,300846,52.70,51.14,54.41
+main,similar distance and reviews,any,57331,52.52,50.99,53.88
+main,similar distance and reviews,0.1 to 0.3,36271,50.67,49.07,52.08
+main,similar distance and reviews,0.4 to 0.9,17182,55.01,52.22,58.58
+main,similar distance and reviews,1.0 or more,3878,58.84,53.72,64.02
+main,similar distance and reviews,0.4 or more,21060,55.72,53.33,58.94
+scan setting,all pairs,any,189811,50.36,49.69,51.28
+scan setting,all pairs,0.1 to 0.3,119967,49.77,48.77,50.69
+scan setting,all pairs,0.4 to 0.9,53723,51.09,49.68,52.65
+scan setting,all pairs,1.0 or more,16121,52.33,49.73,56.20
+scan setting,all pairs,0.4 or more,69844,51.38,50.20,53.06
+scan setting,similar distance and reviews,any,17275,50.95,49.27,52.76
+scan setting,similar distance and reviews,0.1 to 0.3,11502,49.96,48.14,51.93
+scan setting,similar distance and reviews,0.4 to 0.9,4845,53.35,50.21,56.50
+scan setting,similar distance and reviews,1.0 or more,928,50.75,42.22,58.28
+scan setting,similar distance and reviews,0.4 or more,5773,52.94,49.75,56.39
