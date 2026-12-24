@@ -2,7 +2,7 @@
 
 How far a top-3 Google Maps ranking reaches, and how much the results change when the searcher moves. Measured by
 [PinHeat](https://pinheat.com) with 28,500 Google Maps searches around 500 businesses in 10 trades and 10 US cities,
-and 2,784 follow-up searches. Eight CSV files, free to use under CC BY 4.0.
+and 3,134 follow-up searches. Twelve CSV files, free to use under CC BY 4.0.
 
 ## What the data shows
 
@@ -50,6 +50,14 @@ and 2,784 follow-up searches. Eight CSV files, free to use under CC BY 4.0.
 - It was 44% of the auto repair shops and 1% of the personal injury law firms.
 - These are the businesses Google shows first, not all businesses.
 
+**We found no sign that Google's "poisoned" web results reach Google Maps rank grids** ([study](https://pinheat.com/poisoned-serps-google-maps))
+
+- With the setting of PinHeat's scans, 0 of 5,700 Google Maps searches came back empty, and in 0 was half of the top 10 more than 50 miles away.
+- Of the 1,700 lists we could compare with others asked for close by, 1 covered the metro area instead of the spot. In the
+  narrower setting it was 4 of 17,317.
+- We searched those five spots again, 40 times each: 19 of 200 answers were metro-wide. At 15 other spots it was 0 of 150.
+- There are no searches from before September 2026, when the false web results began, so this can't show a before and after.
+
 These are patterns in one month of data, not proof of cause.
 
 ### By trade
@@ -82,6 +90,8 @@ come from the CSV files.
 | [data/fewer-reviews-rank-higher.csv](data/fewer-reviews-rank-higher.csv) | 22 | How often the business with fewer reviews ranks higher, and how often it is the closer one, per trade |
 | [data/google-ratings-by-trade.csv](data/google-ratings-by-trade.csv) | 387 | How many businesses show each rating, per trade and number of reviews |
 | [data/higher-rating-ranks-higher.csv](data/higher-rating-ranks-higher.csv) | 20 | How often the higher-rated of two businesses ranks higher, by how far apart the ratings are |
+| [data/google-maps-answer-checks.csv](data/google-maps-answer-checks.csv) | 34,200 | One row per search: was the answer empty, far away, or unlike the answers for spots close by |
+| [data/google-maps-odd-spots-again.csv](data/google-maps-odd-spots-again.csv) | 350 | The five spots with a metro-wide list and 15 others, searched again on December 24 |
 | [data/businesses-without-websites.csv](data/businesses-without-websites.csv) | 50 | Counts per trade and review count: listings checked, without a website, with a social page instead |
 | [data/businesses-without-websites-by-city.csv](data/businesses-without-websites-by-city.csv) | 10 | The same counts per city |
 | [verify.py](verify.py) | | Recomputes the numbers above from the files and compares them with this page |
@@ -96,6 +106,8 @@ The CSV files are the same as on pinheat.com
 [fewer reviews](https://pinheat.com/research/fewer-reviews-rank-higher.csv),
 [ratings](https://pinheat.com/research/google-ratings-by-trade.csv),
 [rating and rank](https://pinheat.com/research/higher-rating-ranks-higher.csv),
+[answer checks](https://pinheat.com/research/google-maps-answer-checks.csv),
+[odd spots again](https://pinheat.com/research/google-maps-odd-spots-again.csv),
 [no website](https://pinheat.com/research/businesses-without-websites.csv),
 [no website by city](https://pinheat.com/research/businesses-without-websites-by-city.csv)). Check the numbers yourself, with
 Python 3 and nothing to install:
@@ -201,6 +213,36 @@ Two businesses with different ratings from the same top 10, compared two at a ti
 | `higher_rated_ranks_higher_percent` | Share of these pairs in which the higher-rated business ranked higher. 50 = a coin toss |
 | `range_low`, `range_high` | 95% range of that share |
 
+### google-maps-answer-checks.csv
+
+| Column | Meaning |
+| --- | --- |
+| `setting` | `scan` = as in PinHeat's scans: results may lie outside the visible map. `narrow` = businesses inside the visible map |
+| `trade`, `city` | The exact words searched, and the city |
+| `miles_from_business` | Distance of the searched spot from the business's own address |
+| `businesses_returned` | How many businesses came back, up to 100. 0 = an empty answer |
+| `top10_with_position` | How many of the top 10 have coordinates |
+| `top10_over_50_miles` | How many of those lie over 50 miles from the searched spot |
+| `top10_median_miles` | Median distance of the top 10 from the searched spot |
+| `close_lists_compared` | Lists for spots within 0.3 miles, same trade and setting. 0 = fewer than two, so no comparison |
+| `close_lists_median_miles` | The median of their `top10_median_miles` |
+| `best_share_kept` | The largest share of the top 10 found in one of those lists, 0 to 1 |
+| `trade_known_within_1_mile` | Businesses of the trade seen within a mile in any of the searches |
+| `metro_wide_list` | 1 = median distance over 5 miles and at least four times that of the lists close by, with 20 or more businesses of the trade known within a mile |
+
+### google-maps-odd-spots-again.csv
+
+| Column | Meaning |
+| --- | --- |
+| `spot_kind` | `odd in December 11 data` = one of the five spots with a metro-wide list. `ordinary` = one of 15 others. All searches are for `real estate agent` |
+| `spot` | A number for the spot |
+| `city`, `setting` | As above. The setting is the one that gave the odd list |
+| `places_mode` | `on` or `off`: an option of the data provider, tried as a possible cause |
+| `search_no` | 1 to 20 for each spot and mode, 1 to 10 at the ordinary spots |
+| `top10_median_miles` | As above |
+| `top10_shared_with_december_11` | How many of the top 10 were also on the odd list of December 11. Empty at the ordinary spots |
+| `metro_wide_list` | 1 = median distance over 2 miles and at least four times the usual one at that spot |
+
 ### businesses-without-websites.csv and businesses-without-websites-by-city.csv
 
 | Column | Meaning |
@@ -231,6 +273,10 @@ There is no row per listing, and no table of trade by city by reviews: 61 of tho
   (`search_this_area` on, the default of the API). These have it off, as in PinHeat's scans, so Google can add businesses from
   outside it. They ran at about 3 am New York time, the first repeats in mid-afternoon. The two results, 17% and 14%, are close
   enough to be chance.
+- **Odd answers.** The answer checks use the 28,500 searches above and 5,700 more from the same two days with `search_this_area` off. On
+  December 24, 2026 the five spots with a metro-wide list were searched 40 times each, half of them with the API's
+  `search_places` off, and 15 other spots 10 times each. The option made no real difference: 11 of 100 answers were
+  metro-wide with it, 8 of 100 without.
 - **Range.** The 65% has a 95% range of 60% to 70%, from 2,000 redraws of the 100 trade and city groups.
 
 - **Pairs.** Every two businesses in a full top 10 with different review counts. Listings without a review or without a

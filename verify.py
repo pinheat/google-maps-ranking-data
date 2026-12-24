@@ -51,13 +51,15 @@ closer_trades = load("closer-or-more-reviews-by-trade.csv")
 fewer = load("fewer-reviews-rank-higher.csv")
 ratings = load("google-ratings-by-trade.csv")
 stars = load("higher-rating-ranks-higher.csv")
+answers = load("google-maps-answer-checks.csv")
+odd_spots = load("google-maps-odd-spots-again.csv")
 main = [r for r in radius if r["in_main_analysis"] == "true"]
 
 # The files themselves.
 assert len(radius) == 500 and len(main) == len(changes) == len(repeats) == 464
 for key in ("category", "city", "miles_from_downtown"):
     assert [r[key] for r in main] == [r[key] for r in changes] == [r[key] for r in repeats], "rows of the files do not line up"
-for column in [*radius[0], *changes[0], *repeats[0], *sites[0], *cities[0], *closer[0], *closer_trades[0], *fewer[0], *ratings[0], *stars[0]]:
+for column in [*radius[0], *changes[0], *repeats[0], *sites[0], *cities[0], *closer[0], *closer_trades[0], *fewer[0], *ratings[0], *stars[0], *answers[0], *odd_spots[0]]:
     name = "`" + re.sub(r"_[\d.]+mi$", "_{d}mi", column) + "`"
     assert name in README, f"column not described: {name}"
 
@@ -167,6 +169,27 @@ for column in ("listings", "no_website", "social_page_instead"):
 none, listings = total(sites, "no_website"), total(sites, "listings")
 check(f"{none} of {listings:,} listings ({pct(100 * none / listings)}%) had no website. Another {total(sites, 'social_page_instead')} linked")
 check(f"It was {no_site('auto repair')}% of the auto repair shops and {no_site('personal injury lawyer')}% of the personal injury law firms.")
+
+# Empty, far and odd answers.
+def odd(setting):
+    rows = [r for r in answers if r["setting"] == setting]
+    near_ones = [r for r in rows if int(r["close_lists_compared"])]
+    far = [r for r in rows if int(r["top10_with_position"]) and 2 * int(r["top10_over_50_miles"]) >= int(r["top10_with_position"])]
+    return len(rows), sum(r["businesses_returned"] == "0" for r in rows), len(far), len(near_ones), sum(int(r["metro_wide_list"]) for r in near_ones)
+
+
+def wide(kind):
+    rows = [r for r in odd_spots if (r["spot_kind"] == "ordinary") == (kind == "ordinary")]
+    return sum(int(r["metro_wide_list"]) for r in rows), len(rows), len({r["spot"] for r in rows})
+
+
+n, empty, far, compared, metro = odd("scan")
+check(f"{empty} of {n:,} Google Maps searches came back empty, and in {far} was half of the top 10 more than 50 miles away.")
+check(f"Of the {compared:,} lists we could compare with others asked for close by, {metro} covered the metro area")
+check(f"narrower setting it was {odd('narrow')[4]} of {odd('narrow')[3]:,}.")
+assert wide("odd")[2] == 5
+check(f"{wide('odd')[0]} of {wide('odd')[1]} answers were metro-wide. At {wide('ordinary')[2]} other spots it was {wide('ordinary')[0]} of {wide('ordinary')[1]}.")
+assert len(list((HERE / "data").glob("*.csv"))) == 12 and "Twelve CSV files" in README
 
 # The table by trade, without its two review columns.
 for trade in sorted({r["category"] for r in main}):
